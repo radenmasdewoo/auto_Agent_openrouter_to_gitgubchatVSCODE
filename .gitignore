@@ -1,0 +1,16 @@
+# Ignore runtime logs and local caches
+logs/
+*.log
+*.pyc
+__pycache__/
+
+# Ignore local runtime config files containing API keys
+openrouter_config.json
+copilot-instructions.md
+copilot_models_cache.json
+copilot_fallback_status.json
+
+# Ignore editor and system files
+.vscode/
+.DS_Store
+Thumbs.db

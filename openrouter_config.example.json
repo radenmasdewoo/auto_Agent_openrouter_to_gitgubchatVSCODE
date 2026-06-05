@@ -1,0 +1,100 @@
+{
+  "openrouter_config": {
+    "enabled": true,
+    "description": "OpenRouter API Configuration - Automatic Fallback",
+    "fallback_strategy": "round_robin",
+    "accounts": [
+      {
+        "account_id": 1,
+        "name": "Account Primary",
+        "api_key": "sk-or-v1-YOUR_FIRST_API_KEY",
+        "status": "enabled",
+        "quota_limit": "unlimited_free",
+        "note": "Primary account - replace with your own key"
+      },
+      {
+        "account_id": 2,
+        "name": "Account Secondary",
+        "api_key": "sk-or-v1-YOUR_SECOND_API_KEY",
+        "status": "enabled",
+        "quota_limit": "unlimited_free",
+        "note": "Secondary account - replace with your own key"
+      },
+      {
+        "account_id": 3,
+        "name": "Account Tertiary",
+        "api_key": "sk-or-v1-YOUR_THIRD_API_KEY",
+        "status": "enabled",
+        "quota_limit": "unlimited_free",
+        "note": "Tertiary account - replace with your own key"
+      },
+      {
+        "account_id": 4,
+        "name": "Account Quaternary",
+        "api_key": "sk-or-v1-YOUR_FOURTH_API_KEY",
+        "status": "enabled",
+        "quota_limit": "unlimited_free",
+        "note": "Quaternary account - replace with your own key"
+      },
+      {
+        "account_id": 5,
+        "name": "Account Quinary",
+        "api_key": "sk-or-v1-YOUR_FIFTH_API_KEY",
+        "status": "enabled",
+        "quota_limit": "unlimited_free",
+        "note": "Quinary account - replace with your own key"
+      }
+    ],
+    "recommended_models": [
+      {
+        "name": "gpt-4o",
+        "provider": "openai",
+        "tier": "1",
+        "description": "Ultra powerful, best for complex tasks"
+      },
+      {
+        "name": "claude-3-opus",
+        "provider": "anthropic",
+        "tier": "1",
+        "description": "Very powerful, great for coding"
+      },
+      {
+        "name": "meta-llama/llama-3.3-70b-instruct",
+        "provider": "meta",
+        "tier": "1",
+        "description": "Open source, powerful, completely free"
+      },
+      {
+        "name": "qwen/qwen-max",
+        "provider": "qwen",
+        "tier": "2",
+        "description": "Good alternative, free on OpenRouter"
+      },
+      {
+        "name": "mistralai/mistral-large",
+        "provider": "mistral",
+        "tier": "2",
+        "description": "Solid alternative"
+      },
+      {
+        "name": "google/gemini-pro",
+        "provider": "google",
+        "tier": "2",
+        "description": "Google's model via OpenRouter"
+      }
+    ],
+    "switching_rules": {
+      "when_github_quota_exceeds": 80,
+      "use_openrouter": true,
+      "auto_fallback_accounts": true,
+      "prefer_tier": "1",
+      "max_retries": 3,
+      "timeout_seconds": 30
+    },
+    "monitoring": {
+      "check_status": true,
+      "check_interval_minutes": 30,
+      "log_file": "logs/openrouter_monitor.log"
+    }
+  }
+}
